@@ -2,12 +2,21 @@ program main
     use :: redis
     implicit none (type, external)
 
+    integer     :: err
     type(c_ptr) :: ctx, reply
 
     ctx = redis_connect('127.0.0.1', 6379)
 
     if (.not. c_associated(ctx)) then
-        print '("connection failed")'
+        print '("failed to allocate redis context")'
+        stop
+    end if
+
+    err = redis_get_error(ctx)
+
+    if (err /= 0) then
+        print '("connect error: ", a)', redis_get_error_str(ctx)
+        call redis_free(ctx)
         stop
     end if
 
@@ -17,7 +26,7 @@ program main
         reply = redis_command(ctx, 'XREAD BLOCK 0 STREAMS telemetry:temp $')
 
         if (.not. c_associated(reply)) then
-            print '("XREAD failed")'
+            print '("XREAD failed: ", a)', redis_get_error_str(ctx)
             exit
         end if
 
