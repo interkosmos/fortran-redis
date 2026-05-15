@@ -1,0 +1,26 @@
+name = "fortran-redis"
+version = "0.1.0"
+license = "ISC"
+author = "Philipp Engel"
+maintainer = "@interkosmos"
+copyright = "Copyright (c) 2026, Philipp Engel"
+description = "Fortran 2018 ISO C binding interfaces to Hiredis"
+keywords = [ "redis", "hiredis" ]
+
+[library]
+source-dir = "src"
+
+[install]
+library = true
+
+[[example]]
+name = "xadd"
+source-dir = "examples"
+main = "xadd.f90"
+link = "hiredis"
+
+[[example]]
+name = "xread"
+source-dir = "examples"
+main = "xread.f90"
+link = "hiredis"
